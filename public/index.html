@@ -1,99 +1,118 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Service Pulse · Operations</title>
-  <link rel="stylesheet" href="/style.css" />
-  <header>
-    <div class="wrap">
-      <svg width="34" height="30" aria-hidden="true" viewBox="0 0 34 30">
-        <path
-          d="M1 16H9L14 4L20 26L25 13H33"
-          stroke="#64ebcb"
-          stroke-width="3"
-          stroke-linejoin="round"
-          fill="none"
-        /></svg
-      >Service Pulse <span>Operations</span
-      ><button id="quality">Data notes</button>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="heading">
-      <div>
-        <h1>Service overview</h1>
-        <p id="period" aria-live="polite">Loading usage…</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse — Service overview</title>
+    <link
+      rel="preload"
+      href="/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/filters.css" />
+    <link rel="stylesheet" href="/chart.css" />
+    <link rel="stylesheet" href="/table.css" />
+  </head>
+  <body>
+    <a class="skip" href="#overview">Skip to overview</a>
+    <header class="mast">
+      <div class="wrap">
+        <a class="brand" href="#overview" aria-label="Pulse overview"
+          ><svg
+            width="33"
+            height="32"
+            viewBox="0 0 33 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 18v4m6-11v15M15 5v18m6-13v17m6-17v8"
+              stroke="currentColor"
+              stroke-width="4.6"
+              stroke-linecap="round"
+              transform="skewX(-12) translate(4)"
+            /></svg
+          >Pulse</a
+        >
+        <nav aria-label="Main">
+          <a class="active" href="#overview">Overview</a
+          ><a href="#services">Services</a
+          ><button id="quality" disabled>
+            Data notes <span id="noteCount"></span>
+          </button>
+        </nav>
+        <button id="export" class="btn" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"
+            /></svg
+          >Export CSV
+        </button>
       </div>
-      <div class="filters">
-        <select id="service" aria-label="Service">
-          <option value="">All services</option>
-        </select>
-        <label>From <input type="date" id="start" /></label
-        ><label>To <input type="date" id="end" /></label>
-        <button id="reset">Reset</button>
+    </header>
+    <main class="wrap" id="overview">
+      <div class="heading">
+        <div>
+          <h1>Service overview</h1>
+          <p id="period" aria-live="polite">Loading usage…</p>
+        </div>
+        <div class="controls">
+          <button id="reset" hidden>Reset</button>
+          <div id="filters"></div>
+        </div>
       </div>
-    </div>
-    <div id="error" role="alert"></div>
-    <div id="report" hidden>
-      <section id="metrics" aria-label="Key metrics"></section>
-      <section class="panel" id="plot">
-        <div class="top">
-          <h2>Daily trend</h2>
-          <select id="measure" aria-label="Daily metric">
-            <option value="rate">Error rate</option>
-            <option value="requests">Requests</option>
-            <option value="cost">Known spend</option>
-            <option value="peak">Highest daily p95</option>
-          </select>
+      <div id="error" role="alert"></div>
+      <div id="report" hidden>
+        <section id="metrics" aria-label="Key metrics"></section>
+        <div class="analysis">
+          <section class="surface" id="plot" tabindex="-1">
+            <div class="plothead">
+              <h2 id="chartTitle">Error rate</h2>
+              <div id="switch" role="group" aria-label="Chart metric"></div>
+            </div>
+            <div id="chart"></div>
+          </section>
+          <aside id="signal" aria-label="Service insight"></aside>
         </div>
-        <div id="chart"></div>
-        <aside id="signal"></aside>
+      </div>
+      <section class="surface" id="services">
+        <div class="tablehead">
+          <h2>Services <span id="count"></span></h2>
+          <label class="finder"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7" />
+              <path d="m16 16 5 5" /></svg
+            ><input
+              type="search"
+              id="query"
+              name="query"
+              placeholder="Search service or region…"
+              aria-label="Search service or region"
+              autocomplete="off"
+              spellcheck="false"
+            /><kbd>/</kbd></label
+          >
+        </div>
+        <div id="grid"></div>
       </section>
-      <section class="panel">
-        <div class="top">
-          <h2 id="title">Service breakdown</h2>
-          <input
-            id="query"
-            type="search"
-            aria-label="Search service or region"
-            placeholder="Search service or region"
-          />
-        </div>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>Requests</th>
-                <th>Errors</th>
-                <th>Error rate</th>
-                <th>Peak p95</th>
-                <th>Known spend</th>
-                <th>Coverage</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="foot">
-          Sorted by errors. Select a service to inspect its trend. Peak p95 is
-          the highest reported daily p95. * Partial data.
-        </p>
-      </section>
-    </div>
-    <dialog>
-      <form method="dialog"><button>Close</button></form>
-      <h2>Data notes</h2>
-      <p>Full dataset · October 2026</p>
+    </main>
+    <dialog id="notes" aria-labelledby="notesTitle">
+      <form method="dialog">
+        <button class="btn" aria-label="Close data notes">✕</button>
+      </form>
+      <h2 id="notesTitle">Data notes</h2>
+      <p>October 2026 · Full dataset</p>
       <ul></ul>
+      <h3>How we flag a rise</h3>
       <p>
-        Rates use total errors divided by total requests. The trend alert
-        compares the latest two equal windows of up to seven days, requiring
-        complete days and a rise of at least 0.5 percentage points.
+        We compare two consecutive periods of up to seven complete days each. A
+        rise of at least 0.5 percentage points in errors per request triggers a
+        review.
       </p>
     </dialog>
-  </main>
-  <script type="module" src="/app.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
 </html>

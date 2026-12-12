@@ -1,0 +1,241 @@
+.svc-grid {
+  color: #18191b;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+  --svc-rule: 1px solid #eeeff1;
+}
+.svc-scroll {
+  overflow-x: auto;
+}
+.svc-grid table {
+  border-collapse: collapse;
+  width: 100%;
+  font: inherit;
+  white-space: nowrap;
+}
+.svc-grid :is(th, td) {
+  text-align: right;
+  padding: 0 12px;
+  border-bottom: var(--svc-rule);
+}
+.svc-grid :is(th, td):first-child {
+  text-align: left;
+  padding-left: 22px;
+}
+.svc-grid :is(th, td):last-child {
+  padding-right: 22px;
+}
+.svc-grid th {
+  background: #fafafa;
+  border-top: var(--svc-rule);
+  font-size: 12px;
+  font-weight: 500;
+  color: #62656d;
+}
+.svc-grid button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.svc-grid th button {
+  gap: 4px;
+  min-height: 39px;
+}
+.svc-grid th svg {
+  height: 14px;
+  width: 14px;
+  opacity: 0;
+  transition: transform 0.15s;
+}
+.svc-grid th:not(:first-child) svg {
+  order: -1;
+}
+.svc-grid th:last-child button {
+  margin-right: 28px;
+}
+.svc-grid th[aria-sort],
+.svc-grid th button:hover {
+  color: #18191b;
+}
+.svc-grid th:is([aria-sort], :hover, :focus-within) svg {
+  opacity: 1;
+}
+.svc-grid th[aria-sort="ascending"] svg {
+  transform: rotate(180deg);
+}
+.svc-grid tbody tr {
+  cursor: pointer;
+  transition: background 0.16s;
+}
+.svc-grid tbody tr:is(:hover, :focus-within) {
+  background: #f9fafb;
+}
+.svc-grid td button {
+  gap: 11px;
+  text-align: left;
+  min-height: 63px;
+}
+.svc-grid strong {
+  font-weight: 580;
+  font-size: 14px;
+}
+.svc-grid small {
+  display: block;
+  color: #696c75;
+  font-size: 12px;
+  margin-top: 1px;
+}
+.svc-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+  color: #5264db;
+  background: #eff1ff;
+}
+.svc-grid tbody tr:has(.svc-rising) .svc-icon {
+  background: #fff0ea;
+  color: #e54e25;
+}
+.svc-grid .svc-icon:has(svg) {
+  flex: none;
+}
+.svc-grid .svc-spark {
+  vertical-align: middle;
+  margin-right: 14px;
+  color: #818b9c;
+}
+.svc-grid .svc-rising {
+  color: #c93e16;
+  font-weight: 600;
+}
+.svc-grid .svc-rising .svc-spark {
+  color: #ef582f;
+}
+.svc-grid .svc-partial {
+  color: #9b5704;
+}
+.svc-coverage svg {
+  vertical-align: middle;
+  color: #9599a0;
+  margin-left: 12px;
+  width: 16px;
+  transition: transform 0.16s;
+}
+.svc-grid tr:is(:hover, :focus-within) .svc-coverage svg {
+  color: #18191b;
+  transform: translateX(2px);
+}
+.svc-grid .svc-foot {
+  margin: 0;
+  padding: 15px 22px;
+  color: #696c75;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.svc-sort {
+  display: none;
+}
+@container (max-width: 970px) {
+  .svc-grid :is(th, td) {
+    padding: 0 7px;
+  }
+  .svc-grid .svc-spark {
+    width: 55px;
+    margin-right: 7px;
+  }
+}
+@container (max-width: 840px) {
+  .svc-sort {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 16px 14px;
+    color: #62656d;
+  }
+  .svc-sort select {
+    color: #18191b;
+    font: inherit;
+    min-height: 36px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #dedfe4;
+    padding: 0 8px;
+  }
+  .svc-grid thead {
+    display: none;
+  }
+  .svc-grid table,
+  .svc-grid tbody {
+    display: block;
+  }
+  .svc-grid tbody tr {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+    border-top: var(--svc-rule);
+  }
+  .svc-grid tbody tr:last-child {
+    border-bottom: var(--svc-rule);
+  }
+  .svc-grid tbody tr td:nth-child(n) {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .svc-grid td:first-child {
+    grid-column: 1/-1;
+  }
+  .svc-grid td button {
+    min-height: 40px;
+  }
+  .svc-grid td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #696c75;
+  }
+  .svc-grid .svc-rate {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .svc-grid .svc-spark {
+    position: absolute;
+    right: 38px;
+    top: 22px;
+    width: 68px;
+  }
+  .svc-grid .svc-coverage svg {
+    position: absolute;
+    right: 14px;
+    top: 25px;
+  }
+  .svc-grid .svc-foot {
+    padding: 14px 16px;
+  }
+}
+@container (max-width:340px) {
+  .svc-grid tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svc-grid .svc-spark {
+    width: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-grid * {
+    transition: none !important;
+  }
+}
