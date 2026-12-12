@@ -1,4 +1,4 @@
-import { summarize, trend } from "./metrics.js";
+import { coverage, summarize, trend } from "./metrics.js";
 import { initFilters } from "./filters.js";
 import { drawChart } from "./chart.js";
 import { renderTable } from "./table.js";
@@ -121,11 +121,12 @@ function render() {
     (r) => days.includes(r.date) && (!service || r.service === service),
   );
   const names = [...new Set(rows.map((r) => r.service))];
+  const { services, expected } = coverage(data.rows, days, service);
   const total = summarize(rows);
   $("#reset").hidden =
     !service && days.length === data.days.length && !query.value;
   $("#period").textContent =
-    `${service || names.length + " services"} · ${days.length} day${days.length === 1 ? "" : "s"} · ${num(rows.length)} of ${days.length * (service ? 1 : names.length)} daily readings`;
+    `${service || services + " services"} · ${days.length} day${days.length === 1 ? "" : "s"} · ${num(rows.length)} of ${expected} daily readings`;
   $("#error").textContent = rows.length
     ? ""
     : "No readings in this range. Try another date or reset the filters.";
@@ -156,7 +157,7 @@ function render() {
       "cost",
       "Known spend",
       usd(total.cost),
-      total.priced + " of " + days.length * names.length + " costs recorded",
+      total.priced + " of " + expected + " costs recorded",
     ],
   ];
   if (rows.length) {

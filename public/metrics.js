@@ -43,6 +43,12 @@ export function clean(input) {
   }
   return { rows, issues, days };
 }
+// Count expected readings from the full roster, even on days a service is absent.
+export function coverage(rows, days, service) {
+  const services = service ? 1 : new Set(rows.map((r) => r.service)).size;
+  return { services, expected: services * days.length };
+}
+
 export function summarize(rows) {
   let requests = 0,
     errors = 0,

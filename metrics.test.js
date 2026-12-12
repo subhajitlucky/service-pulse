@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { clean, summarize, trend } from "./public/metrics.js";
+import { clean, coverage, summarize, trend } from "./public/metrics.js";
 const raw = JSON.parse(
   readFileSync(new URL("./service-usage.json", import.meta.url)),
 );
@@ -36,4 +36,14 @@ test("detects search degradation with adjacent complete windows", () => {
   assert.equal(result.delta.toFixed(2), "1.85");
   assert.equal(trend(search.slice(0, -1), days), null);
   assert.equal(trend(search, days.slice(0, 1)), null);
+});
+
+test("October 19 still expects eight readings and costs despite the missing gateway", () => {
+  const date = "2026-10-19";
+  const daily = rows.filter((r) => r.date === date);
+  assert.equal(daily.length, 7);
+  assert.equal(summarize(daily).priced, 7);
+  assert.deepEqual(coverage(rows, [date], ""), { services: 8, expected: 8 });
+  assert.equal(coverage(rows, [date], "web-gateway").expected, 1);
+  assert.equal(coverage(rows, days, "").expected, 240);
 });

@@ -1,12 +1,7 @@
 import { createServer } from "node:http";
 import { readFileSync, readdirSync } from "node:fs";
-import { clean } from "./public/metrics.js";
+import { data } from "./api/usage.js";
 
-const data = JSON.stringify(
-  clean(
-    JSON.parse(readFileSync(new URL("./service-usage.json", import.meta.url))),
-  ),
-);
 const assets = new URL("./public/", import.meta.url);
 const types = {
   js: "text/javascript",
