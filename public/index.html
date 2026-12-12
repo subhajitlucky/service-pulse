@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Service Pulse · Operations</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap">
+      <svg width="34" height="30" aria-hidden="true" viewBox="0 0 34 30">
+        <path
+          d="M1 16H9L14 4L20 26L25 13H33"
+          stroke="#64ebcb"
+          stroke-width="3"
+          stroke-linejoin="round"
+          fill="none"
+        /></svg
+      >Service Pulse <span>Operations</span
+      ><button id="quality">Data notes</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>Service overview</h1>
+        <p id="period" aria-live="polite">Loading usage…</p>
+      </div>
+      <div class="filters">
+        <select id="service" aria-label="Service">
+          <option value="">All services</option>
+        </select>
+        <label>From <input type="date" id="start" /></label
+        ><label>To <input type="date" id="end" /></label>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div id="error" role="alert"></div>
+    <div id="report" hidden>
+      <section id="metrics" aria-label="Key metrics"></section>
+      <section class="panel" id="plot">
+        <div class="top">
+          <h2>Daily trend</h2>
+          <select id="measure" aria-label="Daily metric">
+            <option value="rate">Error rate</option>
+            <option value="requests">Requests</option>
+            <option value="cost">Known spend</option>
+            <option value="peak">Highest daily p95</option>
+          </select>
+        </div>
+        <div id="chart"></div>
+        <aside id="signal"></aside>
+      </section>
+      <section class="panel">
+        <div class="top">
+          <h2 id="title">Service breakdown</h2>
+          <input
+            id="query"
+            type="search"
+            aria-label="Search service or region"
+            placeholder="Search service or region"
+          />
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Requests</th>
+                <th>Errors</th>
+                <th>Error rate</th>
+                <th>Peak p95</th>
+                <th>Known spend</th>
+                <th>Coverage</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="foot">
+          Sorted by errors. Select a service to inspect its trend. Peak p95 is
+          the highest reported daily p95. * Partial data.
+        </p>
+      </section>
+    </div>
+    <dialog>
+      <form method="dialog"><button>Close</button></form>
+      <h2>Data notes</h2>
+      <p>Full dataset · October 2026</p>
+      <ul></ul>
+      <p>
+        Rates use total errors divided by total requests. The trend alert
+        compares the latest two equal windows of up to seven days, requiring
+        complete days and a rise of at least 0.5 percentage points.
+      </p>
+    </dialog>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>
